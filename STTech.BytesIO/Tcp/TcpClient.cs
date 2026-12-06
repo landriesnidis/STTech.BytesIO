@@ -205,6 +205,8 @@ namespace STTech.BytesIO.Tcp
                     }
                     catch (Exception ex)
                     {
+                        ResetInnerClient();
+                        innerStatus = InnerStatus.Free;
                         sw.Stop();
                         var failedArgs = new ConnectionFailedEventArgs(ConnectErrorCode.Error, ex) { CostTime = sw.Elapsed, State = argument.State };
                         RaiseConnectionFailed(this, failedArgs);
